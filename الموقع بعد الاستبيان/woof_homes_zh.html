@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-HK" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Woof Homes - 香港頂級寵物狗酒店 - 為您的忠實朋友提供卓越照料">
+  <title>Woof Homes 🐕 | 頂級寵物狗酒店 - 香港</title>
+  <link rel="stylesheet" href="omar.css">
+  <style>
+    .hero-services { display:flex; gap:1.5rem; margin-top:1.5rem; flex-wrap:wrap; }
+    .hero-service-badge { display:flex; align-items:center; gap:0.5rem; background:rgba(255,255,255,0.15); border:2px solid rgba(255,255,255,0.4); border-radius:50px; padding:0.6rem 1.2rem; font-size:1rem; font-weight:bold; backdrop-filter:blur(4px); }
+    .hero-service-badge span { font-size:1.5rem; }
+    .trust-bar { display:flex; justify-content:center; gap:3rem; flex-wrap:wrap; background:linear-gradient(135deg,#1a3a5c,#2d6a9f); color:#fff; padding:2rem; border-radius:16px; margin-bottom:2.5rem; }
+    .trust-item { text-align:center; }
+    .trust-number { font-size:3rem; font-weight:900; color:#f0c040; line-height:1; }
+    .trust-label { font-size:0.95rem; margin-top:0.3rem; opacity:0.9; }
+    .packages-compare-table { width:100%; border-collapse:collapse; margin-top:2rem; font-size:0.95rem; }
+    .packages-compare-table th { background:#1a3a5c; color:#fff; padding:1rem; text-align:center; }
+    .packages-compare-table th:first-child { text-align:left; }
+    .packages-compare-table td { padding:0.75rem 1rem; border-bottom:1px solid #e0e0e0; text-align:center; }
+    .packages-compare-table td:first-child { text-align:left; font-weight:500; }
+    .packages-compare-table tr:nth-child(even) { background:#f8f9fa; }
+    .check-yes { color:#22a74a; font-size:1.3rem; font-weight:bold; }
+    .check-no  { color:#e53935; font-size:1.3rem; }
+    .has-tooltip { position:relative; cursor:help; border-bottom:1px dashed #888; }
+    .has-tooltip .tooltip-box { display:none; position:absolute; bottom:130%; left:0; background:#1a3a5c; color:#fff; padding:0.6rem 0.9rem; border-radius:8px; font-size:0.82rem; width:200px; z-index:100; line-height:1.5; box-shadow:0 4px 12px rgba(0,0,0,0.2); }
+    .has-tooltip:hover .tooltip-box { display:block; }
+    .facilities-gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; margin:2rem 0; }
+    .gallery-item { border-radius:14px; overflow:hidden; }
+    .gallery-item img { width:100%; height:220px; object-fit:cover; display:block; }
+    .gallery-caption { background:rgba(26,58,92,0.85); color:#fff; text-align:center; padding:0.7rem; font-size:0.92rem; font-weight:600; }
+    @media(max-width:700px){ .facilities-gallery{ grid-template-columns:1fr; } }
+    .contact-form-simple .form-group { margin-bottom:1.1rem; }
+    .contact-form-simple label { font-weight:600; display:block; margin-bottom:0.3rem; }
+    .contact-form-simple input, .contact-form-simple select { width:100%; padding:0.75rem 1rem; border:1.5px solid #ccc; border-radius:8px; font-size:1rem; }
+    body.simple-view img, body.simple-view .hero-image, body.simple-view .facility-image, body.simple-view .stats-section, body.simple-view .hero-services { display:none !important; }
+    body.simple-view { background:#fff !important; color:#000 !important; }
+    body.simple-view .hero-section { background:#fff !important; color:#000 !important; padding:1rem !important; }
+    .font-control-row { display:flex; gap:0.8rem; align-items:center; flex-wrap:wrap; margin-top:0.5rem; }
+    .font-btn { padding:0.5rem 1.2rem; border-radius:8px; border:2px solid #1a3a5c; background:#fff; cursor:pointer; font-weight:bold; transition:all .2s; }
+    .font-btn:hover, .font-btn.active { background:#1a3a5c; color:#fff; }
+  </style>
+</head>
+<body class="medium-font">
+
+<header>
+  <div class="logo">
+    <span class="logo-icon">🐾</span>
+    <h1 class="logo-text">Woof Homes</h1>
+    <p class="logo-subtitle">Woof Homes</p>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="javascript:void(0)" data-target="home" class="nav-link active">🏠 首頁</a></li>
+      <li><a href="javascript:void(0)" data-target="facilities" class="nav-link">🏨 設施</a></li>
+      <li><a href="javascript:void(0)" data-target="packages" class="nav-link">📦 套餐</a></li>
+      <li><a href="javascript:void(0)" data-target="about" class="nav-link">ℹ️ 關於我們</a></li>
+      <li><a href="javascript:void(0)" data-target="contact" class="nav-link">📞 聯絡我們</a></li>
+      <li><a href="javascript:void(0)" data-target="settings" class="nav-link">⚙️ 設定</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- 首頁 -->
+  <section id="home" class="page active">
+    <div class="hero-section">
+      <div class="hero-content">
+        <h1 class="hero-title">🐕 歡迎來到 Woof Homes</h1>
+        <p class="hero-subtitle">為您忠實朋友提供的第二個家</p>
+        <p class="hero-description">香港心臟地帶的頂級寵物狗酒店 🇭🇰 - 專業照料與愛心的完美結合</p>
+        <!-- 修正1：Hero Section 顯示三大核心服務 -->
+        <div class="hero-services">
+          <div class="hero-service-badge"><span>🛏️</span> 豪華住宿</div>
+          <div class="hero-service-badge"><span>✂️</span> 美容水療</div>
+          <div class="hero-service-badge"><span>🎓</span> 專業訓練</div>
+        </div>
+        <div class="hero-buttons" style="margin-top:1.5rem;">
+          <button class="cta-button primary" data-target="packages">探索我們的套餐 🎁</button>
+          <button class="cta-button secondary" data-target="contact">立即預訂 📅</button>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="dog-placeholder">🐕‍🦺</div>
+        <p class="hero-caption">您的狗狗值得最好的！</p>
+      </div>
+    </div>
+    <div class="features-section">
+      <!-- 修正1：功能性標題 -->
+      <h2 class="section-subtitle">我們為您的狗狗提供什麼？</h2>
+      <div class="feature-grid">
+        <div class="feature-card"><span class="feature-icon">💝</span><h3>愛心照料</h3><p>我們把每隻狗狗都視為家庭成員</p></div>
+        <div class="feature-card"><span class="feature-icon">🏆</span><h3>世界級設施</h3><p>最新設施與服務</p></div>
+        <div class="feature-card"><span class="feature-icon">👨‍⚕️</span><h3>24/7 獸醫護理</h3><p>獸醫隨時候命</p></div>
+        <div class="feature-card"><span class="feature-icon">📸</span><h3>每日更新</h3><p>提供您狗狗的相片及影片</p></div>
+      </div>
+    </div>
+    <div class="stats-section">
+      <div class="stat-card"><div class="stat-number">500+</div><div class="stat-label">快樂狗狗</div></div>
+      <div class="stat-card"><div class="stat-number">24/7</div><div class="stat-label">全天候照料</div></div>
+      <div class="stat-card"><div class="stat-number">100%</div><div class="stat-label">客戶滿意度</div></div>
+      <div class="stat-card"><div class="stat-number">10+</div><div class="stat-label">年豐富經驗</div></div>
+    </div>
+  </section>
+
+  <!-- 設施頁面 -->
+  <section id="facilities" class="page">
+    <header class="page-header">
+      <h2 class="section-title">🏨 我們的特色設施</h2>
+      <p class="section-subtitle">您忠實朋友所需的一切，盡在一處</p>
+    </header>
+    <!-- 修正3：三聯相片廊 -->
+    <div class="facilities-gallery">
+      <div class="gallery-item">
+        <img src="facilities/لعب.jpg" alt="狗狗玩耍">
+        <div class="gallery-caption">🎾 每日活動，歡樂無限</div>
+      </div>
+      <div class="gallery-item">
+        <img src="facilities/غرف مريحة.jpg" alt="消毒房間">
+        <div class="gallery-caption">🧼 達酒店標準的消毒清潔房間</div>
+      </div>
+      <div class="gallery-item">
+        <img src="facilities/امان.png" alt="監控攝像頭">
+        <div class="gallery-caption">📹 24/7 全天候監控，時刻守護您的狗狗</div>
+      </div>
+    </div>
+    <div class="facilities-grid">
+      <article class="facility-card featured">
+        <div class="facility-badge">⭐ 最受歡迎</div>
+        <div class="facility-image"><img src="facilities/حلاقة.jfif" alt="美容及水療沙龍" loading="lazy"></div>
+        <div class="facility-content">
+          <div class="facility-icon">✂️</div><h3 class="facility-title">美容及水療沙龍</h3>
+          <p class="facility-description">專業美容、豪華沐浴及度身訂造水療護理。</p>
+          <ul class="facility-features"><li>✓ 專業美容修剪</li><li>✓ 天然產品沐浴</li><li>✓ 舒緩按摩</li><li>✓ 修甲及耳部清潔</li></ul>
+        </div>
+      </article>
+      <article class="facility-card premium">
+        <div class="facility-image"><img src="facilities/غرف مريحة.jpg" alt="設備齊全的房間" loading="lazy"></div>
+        <div class="facility-content">
+          <div class="facility-icon">🛏️</div><h3 class="facility-title">設備齊全的房間</h3>
+          <p class="facility-description">配備地暖及冷氣的豪華房間、舒適床鋪及電視屏幕。</p>
+          <ul class="facility-features"><li>✓ 溫度控制</li><li>✓ 豪華舒適床鋪</li><li>✓ 附狗狗節目的電視</li><li>✓ 眺望花園的窗戶</li></ul>
+        </div>
+      </article>
+      <article class="facility-card">
+        <div class="facility-image"><img src="facilities/نقل.jpg" alt="接送服務" loading="lazy"></div>
+        <div class="facility-content">
+          <div class="facility-icon">🚗</div><h3 class="facility-title">接送服務</h3>
+          <p class="facility-description">安全舒適的酒店來回接送服務。</p>
+          <ul class="facility-features"><li>✓ 上門接送服務</li><li>✓ 冷氣清潔車輛</li><li>✓ 專業司機</li><li>✓ 舒適安全籠具</li></ul>
+        </div>
+      </article>
+      <article class="facility-card">
+        <div class="facility-image"><img src="facilities/مراعي خارجية.jpg" alt="安全戶外草地" loading="lazy"></div>
+        <div class="facility-content">
+          <div class="facility-icon">🌳</div><h3 class="facility-title">安全戶外草地</h3>
+          <p class="facility-description">四周圍有安全圍欄的寬闊綠色空間。</p>
+          <ul class="facility-features"><li>✓ 高度安全圍欄</li><li>✓ 天然清潔草地</li><li>✓ 遮蔭休憩區域</li><li>✓ 全程監察</li></ul>
+        </div>
+      </article>
+      <article class="facility-card emergency">
+        <div class="facility-badge emergency-badge">🚨 緊急服務 24/7</div>
+        <div class="facility-image"><img src="facilities/خدمات بيطريه.png" alt="24/7 獸醫服務" loading="lazy"></div>
+        <div class="facility-content">
+          <div class="facility-icon">👨‍⚕️</div><h3 class="facility-title">24/7 獸醫服務</h3>
+          <p class="facility-description">合資格獸醫全天候候命，提供例行檢查及緊急救治。</p>
+          <ul class="facility-features"><li>✓ 常駐獸醫隨時候命</li><li>✓ 每日健康檢查</li><li>✓ 設備完善的診所</li><li>✓ 緊急即時應對</li></ul>
+        </div>
+      </article>
+      <article class="facility-card">
+        <div class="facility-image"><img src="facilities/امان.png" alt="先進監控系統" loading="lazy"></div>
+        <div class="facility-content">
+          <div class="facility-icon">📹</div><h3 class="facility-title">先進監控系統</h3>
+          <p class="facility-description">全天候閉路電視監控，確保您的狗狗時刻安全。</p>
+          <ul class="facility-features"><li>✓ 高清攝像鏡頭</li><li>✓ 24/7 實時監控</li><li>✓ 記錄精彩瞬間</li><li>✓ 可遠程查看</li></ul>
+        </div>
+      </article>
+      <article class="facility-card">
+        <div class="facility-image"><img src="facilities/جولات خارجية.jpg" alt="自然漫步" loading="lazy"></div>
+        <div class="facility-content">
+          <div class="facility-icon">🌲</div><h3 class="facility-title">自然漫步</h3>
+          <p class="facility-description">每日由專業督導員帶領，在安全的天然小徑散步。</p>
+          <ul class="facility-features"><li>✓ 安全天然小徑</li><li>✓ 專業督導員</li><li>✓ 小組活動</li><li>✓ 趣味探索活動</li></ul>
+        </div>
+      </article>
+      <article class="facility-card">
+        <div class="facility-image"><img src="facilities/لعب.jpg" alt="室內遊樂場" loading="lazy"></div>
+        <div class="facility-content">
+          <div class="facility-icon">🎾</div><h3 class="facility-title">室內遊樂場</h3>
+          <p class="facility-description">寬敞設有冷氣的室內遊樂區，備有多款玩具。</p>
+          <ul class="facility-features"><li>✓ 安全多樣玩具</li><li>✓ 寬敞活動空間</li><li>✓ 舒適安全地板</li><li>✓ 全年設有冷氣</li></ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 套餐頁面 -->
+  <section id="packages" class="page">
+    <header class="page-header">
+      <h2 class="section-title">📦 我們的特色套餐</h2>
+      <p class="section-subtitle">為您忠實的好友選擇最完美的套餐</p>
+    </header>
+    <!-- 修正2：比較表格附勾號及工具提示 -->
+    <div style="overflow-x:auto;">
+      <table class="packages-compare-table">
+        <thead>
+          <tr>
+            <th>功能</th>
+            <th>👑 尊尚<br><small>850 港幣/天</small></th>
+            <th>⭐ 經典<br><small>580 港幣/天</small></th>
+            <th>☀️ 日間<br><small>320 港幣/天</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="has-tooltip">每日散步<span class="tooltip-box">由專業督導員帶領在安全花園小徑進行的戶外散步</span></span></td>
+            <td><span class="check-yes">✔</span><br><small>4次散步</small></td>
+            <td><span class="check-yes">✔</span><br><small>3次散步</small></td>
+            <td><span class="check-yes">✔</span><br><small>2次散步</small></td>
+          </tr>
+          <tr>
+            <td><span class="has-tooltip">每日活動<span class="tooltip-box">針對每隻狗狗的年齡和體型度身設計的互動遊戲及刺激訓練</span></span></td>
+            <td><span class="check-yes">✔</span><br><small>4項活動</small></td>
+            <td><span class="check-yes">✔</span><br><small>3項活動</small></td>
+            <td><span class="check-no">✘</span></td>
+          </tr>
+          <tr>
+            <td><span class="has-tooltip">私人草地<span class="tooltip-box">專屬私人草地區域，讓您的狗狗遠離其他狗狗，享受寧靜放鬆的時光</span></span></td>
+            <td><span class="check-yes">✔</span></td>
+            <td><span class="check-no">✘</span></td>
+            <td><span class="check-no">✘</span></td>
+          </tr>
+          <tr>
+            <td><span class="has-tooltip">相片更新<span class="tooltip-box">相片及影片直接發送至您的手機，隨時查看狗狗的狀況</span></span></td>
+            <td><span class="check-yes">✔</span><br><small>每日</small></td>
+            <td><span class="check-yes">✔</span><br><small>每週3次</small></td>
+            <td><span class="check-yes">✔</span><br><small>1張相片</small></td>
+          </tr>
+          <tr>
+            <td><span class="has-tooltip">獸醫檢查<span class="tooltip-box">由持牌獸醫進行全面健康檢查，包括體溫、體重及皮膚狀況</span></span></td>
+            <td><span class="check-yes">✔</span><br><small>每日免費</small></td>
+            <td><span class="check-yes">✔</span><br><small>每週</small></td>
+            <td><span class="check-no">✘</span></td>
+          </tr>
+          <tr>
+            <td><span class="has-tooltip">個人化零食<span class="tooltip-box">根據您預先指定的狗狗喜好提供的健康零食和小點心</span></span></td>
+            <td><span class="check-yes">✔</span></td>
+            <td><span class="check-no">✘</span></td>
+            <td><span class="check-no">✘</span></td>
+          </tr>
+          <tr>
+            <td><span class="has-tooltip">免費美容服務<span class="tooltip-box">完整的沐浴及美容服務，包括清潔耳朵、修剪指甲及梳理毛髮</span></span></td>
+            <td><span class="check-yes">✔</span><br><small>九折優惠</small></td>
+            <td><span class="check-yes">✔</span><br><small>免費一次</small></td>
+            <td><span class="check-no">✘</span></td>
+          </tr>
+          <tr>
+            <td>室內遊樂場</td>
+            <td><span class="check-yes">✔</span></td>
+            <td><span class="check-yes">✔</span></td>
+            <td><span class="check-yes">✔</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="packages-grid" style="margin-top:2.5rem;">
+      <article class="package premium-package">
+        <div class="package-ribbon">⭐ 最全面套餐</div>
+        <div class="package-header"><span class="package-icon">👑</span><h3 class="package-name">尊尚套餐</h3><p class="package-tagline">Premium Package</p></div>
+        <div class="package-price"><span class="price-label">價格由以下起：</span><span class="price-value">850</span><span class="price-currency">港幣／天</span></div>
+        <button class="package-btn btn-primary" data-target="contact">立即預訂 🎉</button>
+      </article>
+      <article class="package classic-package">
+        <div class="package-header"><span class="package-icon">⭐</span><h3 class="package-name">經典套餐</h3><p class="package-tagline">Classic Package</p></div>
+        <div class="package-price"><span class="price-label">價格由以下起：</span><span class="price-value">580</span><span class="price-currency">港幣／天</span></div>
+        <button class="package-btn btn-secondary" data-target="contact">立即預訂 📅</button>
+      </article>
+      <article class="package day-package">
+        <div class="package-header"><span class="package-icon">☀️</span><h3 class="package-name">日間套餐</h3><p class="package-tagline">Day Package</p></div>
+        <div class="package-price"><span class="price-label">價格由以下起：</span><span class="price-value">320</span><span class="price-currency">港幣／天</span></div>
+        <button class="package-btn btn-outline" data-target="contact">立即預訂 🐾</button>
+      </article>
+      <article class="package custom-package">
+        <div class="package-header"><span class="package-icon">🎨</span><h3 class="package-name">度身訂造套餐</h3><p class="package-tagline">Custom Package</p></div>
+        <div class="package-price custom-price"><span class="price-label">價格：</span><span class="price-value">按需報價</span></div>
+        <button class="package-btn btn-custom" data-target="contact">聯絡我們了解詳情 📞</button>
+      </article>
+    </div>
+    <div class="packages-note">
+      <div class="note-icon">ℹ️</div>
+      <div class="note-content">
+        <h4>重要資訊</h4>
+        <p>所有套餐均包括：設備齊全的房間、緊急獸醫護理、均衡膳食及24/7全天候監控。</p>
+        <p><strong>特別優惠：</strong>預訂超過兩週可享85折，月訂可享75折！</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 關於我們頁面 -->
+  <section id="about" class="page">
+    <header class="page-header">
+      <h2 class="section-title">ℹ️ 關於 Woof Homes</h2>
+      <p class="section-subtitle">我們的故事與寵物犬護理之旅</p>
+    </header>
+    <!-- 修正4：信任欄 -->
+    <div class="trust-bar">
+      <div class="trust-item"><div class="trust-number">10+</div><div class="trust-label">年豐富可靠經驗</div></div>
+      <div class="trust-item"><div class="trust-number">500+</div><div class="trust-label">隻成功照料的狗狗</div></div>
+      <div class="trust-item"><div class="trust-number">25+</div><div class="trust-label">位團隊專業人員</div></div>
+      <div class="trust-item"><div class="trust-number">100%</div><div class="trust-label">客戶滿意度</div></div>
+    </div>
+    <div class="about-content">
+      <div class="about-intro">
+        <div class="about-image-placeholder"><div class="about-icon">🏨</div></div>
+        <div class="about-text">
+          <h3>第二個家 🏠</h3>
+          <!-- 修正4：歷史故事 -->
+          <p>歡迎來到 <strong>Woof Homes</strong> - 香港領先的寵物狗酒店！ 🇭🇰</p>
+          <p><strong>2014年創立</strong>，自此已成功照料超過 <strong>500隻</strong> 不同品種的狗狗。我們由5間房間和3名員工起步，如今自豪地擁有25位專業人員及更完善的設施。</p>
+          <p>我們深明您的狗狗不只是一隻寵物 — 牠是家庭的一份子！</p>
+        </div>
+      </div>
+      <div class="about-values">
+        <h3>我們的核心價值 💎</h3>
+        <div class="values-grid">
+          <div class="value-card"><div class="value-icon">❤️</div><h4>愛與關懷</h4><p>我們以愛心對待每一隻狗狗</p></div>
+          <div class="value-card"><div class="value-icon">🔒</div><h4>安全第一</h4><p>您的狗狗的安全是我們的首要考量</p></div>
+          <div class="value-card"><div class="value-icon">⭐</div><h4>卓越品質</h4><p>我們時刻追求提供最優質的服務</p></div>
+          <div class="value-card"><div class="value-icon">🤝</div><h4>透明誠信</h4><p>持續溝通，每日更新</p></div>
+        </div>
+      </div>
+      <div class="about-team">
+        <h3>我們的專業團隊 👥</h3>
+        <p class="team-intro">我們引以為傲的專業熱情團隊全天候工作</p>
+        <div class="team-stats">
+          <div class="team-stat"><div class="stat-num">25+</div><div class="stat-text">團隊成員</div></div>
+          <div class="team-stat"><div class="stat-num">150+</div><div class="stat-text">年綜合經驗</div></div>
+          <div class="team-stat"><div class="stat-num">100%</div><div class="stat-text">認可培訓</div></div>
+          <div class="team-stat"><div class="stat-num">24/7</div><div class="stat-text">全天候駐守</div></div>
+        </div>
+      </div>
+      <div class="about-mission">
+        <h3>我們的使命 🎯</h3>
+        <p>我們致力成為香港狗主的首選，提供安全、舒適且充滿歡樂的環境。</p>
+        <div class="mission-highlight"><p><strong>「您的狗狗在牠的第二個家」</strong> — 我們每天身體力行的承諾！ 🐕💕</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 聯絡我們頁面 -->
+  <section id="contact" class="page">
+    <header class="page-header">
+      <h2 class="section-title">📞 聯絡我們</h2>
+      <p class="section-subtitle">我們隨時為您解答所有查詢</p>
+    </header>
+    <div class="contact-container">
+      <div class="contact-info-section">
+        <h3>聯絡資料 📋</h3>
+        <div class="contact-info-grid">
+          <div class="contact-info-item"><div class="contact-icon">📍</div><div class="contact-details"><h4>地址</h4><p>香港尖沙咀區</p><p>寵物街123號</p></div></div>
+          <div class="contact-info-item"><div class="contact-icon">📞</div><div class="contact-details"><h4>電話</h4><p>+852 1234 5678</p><p class="available">24/7 全天候服務</p></div></div>
+          <div class="contact-info-item"><div class="contact-icon">✉️</div><div class="contact-details"><h4>電郵</h4><p>info@woofhomes.hk</p></div></div>
+          <div class="contact-info-item"><div class="contact-icon">⏰</div><div class="contact-details"><h4>辦公時間</h4><p>預訂：上午9時至晚上8時</p><p>緊急情況：24/7</p></div></div>
+        </div>
+        <div class="contact-emergency">
+          <h4>🚨 緊急情況</h4>
+          <p class="emergency-number">+852 9999 0000</p>
+          <p class="emergency-note">緊急熱線 - 全天候服務</p>
+        </div>
+      </div>
+      <div class="contact-form-section">
+        <h3>傳送訊息給我們 📧</h3>
+        <!-- 修正5：簡化表格 + 即時確認訊息 -->
+        <p>我們在 <strong>2小時內 ⚡</strong> 回覆所有查詢</p>
+        <form id="contact-form" class="contact-form contact-form-simple">
+          <div class="form-group">
+            <label for="name">全名 <span class="required">*</span></label>
+            <input type="text" id="name" placeholder="您的姓名" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">電話號碼 <span class="required">*</span></label>
+            <input type="tel" id="phone" placeholder="+852 XXXX XXXX" required>
+          </div>
+          <div class="form-group">
+            <label for="inquiry-type">服務類型 <span class="required">*</span></label>
+            <select id="inquiry-type" required>
+              <option value="">選擇服務類型</option>
+              <option value="booking">住宿預訂 🛏️</option>
+              <option value="grooming">美容水療 ✂️</option>
+              <option value="training">專業訓練 🎓</option>
+              <option value="visit">酒店參觀 🏨</option>
+              <option value="other">其他查詢 ℹ️</option>
+            </select>
+          </div>
+          <input type="hidden" id="email" value="">
+          <input type="hidden" id="dog-name" value="">
+          <input type="hidden" id="preferred-date" value="">
+          <input type="hidden" id="message" value="">
+          <input type="hidden" id="newsletter" value="false">
+          <button type="submit" class="submit-btn btn-primary">傳送查詢 ⚡</button>
+        </form>
+        <div class="form-success" id="form-success" style="display:none;">
+          <div class="success-icon">✅</div>
+          <h4>您的查詢已成功收到！</h4>
+          <p>我們的團隊將在 <strong>2小時內</strong> 回覆您 ⚡</p>
+        </div>
+      </div>
+    </div>
+    <div class="contact-cta">
+      <div class="cta-content">
+        <h3>想參觀我們的酒店嗎？ 🏨</h3>
+        <p>歡迎親臨免費參觀我們的設施！</p>
+        <button class="cta-visit-btn">預約參觀 🐾</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 設定頁面 -->
+  <section id="settings" class="page">
+    <header class="page-header">
+      <h2 class="section-title">⚙️ 網站設定</h2>
+      <p class="section-subtitle">個人化您的使用體驗</p>
+    </header>
+    <div class="settings-grid">
+      <!-- 修正6：字體大小排第一且最大 -->
+      <div class="settings-card" style="grid-column:1 / -1;">
+        <div class="settings-icon" style="font-size:2rem;">🔤</div>
+        <label style="font-size:1.1rem; font-weight:700;">字體大小</label>
+        <div class="font-control-row">
+          <button class="font-btn" id="font-small" onclick="setFont('small')">細小</button>
+          <button class="font-btn active" id="font-medium" onclick="setFont('medium')">中等</button>
+          <button class="font-btn" id="font-large" onclick="setFont('large')" style="font-size:1.2rem;">大</button>
+        </div>
+        <select id="font-size-select" class="settings-select" style="display:none;">
+          <option value="small">細小</option>
+          <option value="medium" selected>中等</option>
+          <option value="large">大</option>
+        </select>
+      </div>
+      <div class="settings-card">
+        <div class="settings-icon">🌐</div>
+        <label for="language-select">語言 / Language</label>
+        <select id="language-select" class="settings-select">
+          <option value="ar">العربية 🇸🇦</option>
+          <option value="en">English 🇬🇧</option>
+          <option value="zh" selected>中文 🇨🇳</option>
+        </select>
+      </div>
+      <div class="settings-card">
+        <div class="settings-icon">🌙</div>
+        <label>深色模式</label>
+        <label class="toggle-switch" for="dark-mode-toggle">
+          <input type="checkbox" id="dark-mode-toggle" class="toggle-input">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="settings-card">
+        <div class="settings-icon">♿</div>
+        <label>無障礙模式</label>
+        <label class="toggle-switch" for="accessibility-toggle">
+          <input type="checkbox" id="accessibility-toggle" class="toggle-input">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <!-- 修正6：簡易瀏覽模式 -->
+      <div class="settings-card">
+        <div class="settings-icon">📄</div>
+        <label>簡易瀏覽模式</label>
+        <small style="display:block; color:#666; margin-bottom:0.4rem;">隱藏圖片，只保留文字</small>
+        <label class="toggle-switch" for="simple-view-toggle">
+          <input type="checkbox" id="simple-view-toggle" class="toggle-input">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+    <div class="accessibility-info">
+      <h3>♿ 無障礙功能</h3>
+      <ul>
+        <li>✓ 響應式設計，適用於所有裝置</li>
+        <li>✓ 高對比色彩，易於閱讀</li>
+        <li>✓ 可調整字體大小</li>
+        <li>✓ 圖片替代文字</li>
+        <li>✓ 簡便鍵盤導航</li>
+        <li>✓ 深色模式減少眼睛疲勞</li>
+        <li>✓ 簡易瀏覽模式快速閱讀</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-content">
+    <div class="footer-section"><h3>Woof Homes 🐾</h3><p>香港領先寵物狗酒店</p><p>為您忠實朋友提供的第二個家</p></div>
+    <div class="footer-section"><h4>快速連結</h4><ul>
+      <li><a href="javascript:void(0)" data-target="home">首頁</a></li>
+      <li><a href="javascript:void(0)" data-target="facilities">設施</a></li>
+      <li><a href="javascript:void(0)" data-target="packages">套餐</a></li>
+      <li><a href="javascript:void(0)" data-target="contact">聯絡我們</a></li>
+    </ul></div>
+    <div class="footer-section"><h4>聯絡我們</h4><p>📍 香港尖沙咀</p><p>📞 +852 1234 5678</p><p>✉️ info@woofhomes.hk</p></div>
+    <div class="footer-section"><h4>辦公時間</h4><p>預訂：上午9時至晚上8時</p><p>緊急情況：24/7</p><p>🚨 +852 9999 0000</p></div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Woof Homes. 版權所有。</p>
+    <p>以 ❤️ 為我們的忠實好友而製 🐕</p>
+  </div>
+</footer>
+
+<script src="woof-script.js"></script>
+<script>
+function setFont(size) {
+  document.body.classList.remove('small-font','medium-font','large-font');
+  document.body.classList.add(size+'-font');
+  localStorage.setItem('fontSize', size);
+  document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+  const btn = document.getElementById('font-'+size);
+  if(btn) btn.classList.add('active');
+  const sel = document.getElementById('font-size-select');
+  if(sel) sel.value = size;
+}
+document.addEventListener('DOMContentLoaded', function() {
+  const simpleToggle = document.getElementById('simple-view-toggle');
+  if(simpleToggle) {
+    simpleToggle.addEventListener('change', function() {
+      document.body.classList.toggle('simple-view', this.checked);
+      localStorage.setItem('simpleView', this.checked);
+    });
+    if(localStorage.getItem('simpleView') === 'true') {
+      document.body.classList.add('simple-view');
+      simpleToggle.checked = true;
+    }
+  }
+  const savedFont = localStorage.getItem('fontSize') || 'medium';
+  document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+  const activeBtn = document.getElementById('font-'+savedFont);
+  if(activeBtn) activeBtn.classList.add('active');
+});
+</script>
+</body>
+</html>

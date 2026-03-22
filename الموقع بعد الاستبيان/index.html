@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="الوفينع هومز - فندق فاخر للكلاب في هونج كونج - رعاية استثنائية لأصدقائك المخلصين">
+  <title>الوفينع هومز 🐕 | فندق الكلاب الفاخر - هونج كونج</title>
+  <link rel="stylesheet" href="omar.css">
+  <style>
+
+    /* Hero Services Icons */
+    .hero-services {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .hero-service-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.15);
+      border: 2px solid rgba(255,255,255,0.4);
+      border-radius: 50px;
+      padding: 0.6rem 1.2rem;
+      font-size: 1rem;
+      font-weight: bold;
+      backdrop-filter: blur(4px);
+    }
+    .hero-service-badge span { font-size: 1.5rem; }
+
+    /* Trust Bar */
+    .trust-bar {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #1a3a5c, #2d6a9f);
+      color: #fff;
+      padding: 2rem;
+      border-radius: 16px;
+      margin-bottom: 2.5rem;
+    }
+    .trust-item { text-align: center; }
+    .trust-number {
+      font-size: 3rem;
+      font-weight: 900;
+      color: #f0c040;
+      line-height: 1;
+    }
+    .trust-label { font-size: 0.95rem; margin-top: 0.3rem; opacity: 0.9; }
+
+    /* Packages Comparison Table */
+    .packages-compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 2rem;
+      font-size: 0.95rem;
+    }
+    .packages-compare-table th {
+      background: #1a3a5c;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+    }
+    .packages-compare-table th:first-child { text-align: right; }
+    .packages-compare-table td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid #e0e0e0;
+      text-align: center;
+    }
+    .packages-compare-table td:first-child { text-align: right; font-weight: 500; }
+    .packages-compare-table tr:nth-child(even) { background: #f8f9fa; }
+    .check-yes { color: #22a74a; font-size: 1.3rem; font-weight: bold; }
+    .check-no  { color: #e53935; font-size: 1.3rem; }
+
+    /* Tooltip */
+    .has-tooltip { position: relative; cursor: help; border-bottom: 1px dashed #888; }
+    .has-tooltip .tooltip-box {
+      display: none;
+      position: absolute;
+      bottom: 130%;
+      right: 0;
+      background: #1a3a5c;
+      color: #fff;
+      padding: 0.6rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      width: 200px;
+      z-index: 100;
+      line-height: 1.5;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .has-tooltip:hover .tooltip-box { display: block; }
+
+    /* Facilities Gallery */
+    .facilities-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      margin: 2rem 0;
+    }
+    .gallery-item { position: relative; border-radius: 14px; overflow: hidden; }
+    .gallery-item img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .gallery-caption {
+      background: rgba(26,58,92,0.85);
+      color: #fff;
+      text-align: center;
+      padding: 0.7rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    @media(max-width:700px){ .facilities-gallery{ grid-template-columns:1fr; } }
+
+    /* Contact form simplified */
+    .contact-form-simple .form-group { margin-bottom: 1.1rem; }
+    .contact-form-simple label { font-weight: 600; display: block; margin-bottom: 0.3rem; }
+    .contact-form-simple input,
+    .contact-form-simple select {
+      width: 100%; padding: 0.75rem 1rem;
+      border: 1.5px solid #ccc; border-radius: 8px; font-size: 1rem;
+    }
+
+    /* Simple View mode */
+    body.simple-view img,
+    body.simple-view .hero-image,
+    body.simple-view .facility-image,
+    body.simple-view .stats-section,
+    body.simple-view .hero-services { display: none !important; }
+    body.simple-view { background: #fff !important; color: #000 !important; }
+    body.simple-view .hero-section { background: #fff !important; color: #000 !important; padding: 1rem !important; }
+
+    /* Font size controls bigger */
+    .font-control-row {
+      display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap; margin-top: 0.5rem;
+    }
+    .font-btn {
+      padding: 0.5rem 1.2rem; border-radius: 8px; border: 2px solid #1a3a5c;
+      background: #fff; cursor: pointer; font-weight: bold; transition: all .2s;
+    }
+    .font-btn:hover, .font-btn.active { background: #1a3a5c; color: #fff; }
+  </style>
+</head>
+<body class="medium-font">
+
+<header>
+  <div class="logo">
+    <span class="logo-icon">🐾</span>
+    <h1 class="logo-text">الوفينع هومز</h1>
+    <p class="logo-subtitle">Woof Homes</p>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="javascript:void(0)" data-target="home" class="nav-link active">🏠 الرئيسية</a></li>
+      <li><a href="javascript:void(0)" data-target="facilities" class="nav-link">🏨 المرافق</a></li>
+      <li><a href="javascript:void(0)" data-target="packages" class="nav-link">📦 الحزم</a></li>
+      <li><a href="javascript:void(0)" data-target="about" class="nav-link">ℹ️ عن الفندق</a></li>
+      <li><a href="javascript:void(0)" data-target="contact" class="nav-link">📞 اتصل بنا</a></li>
+      <li><a href="javascript:void(0)" data-target="settings" class="nav-link">⚙️ الإعدادات</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <!-- الصفحة الرئيسية -->
+  <section id="home" class="page active">
+    <div class="hero-section">
+      <div class="hero-content">
+        <h1 class="hero-title">🐕 مرحباً بك في الوفينع هومز</h1>
+        <p class="hero-subtitle">منزل بعيد عن المنزل لأصدقائك المخلصين</p>
+        <p class="hero-description">فندق فاخر للكلاب في قلب هونج كونج 🇭🇰 - حيث الرعاية تلتقي بالحب</p>
+
+        <div class="hero-services">
+          <div class="hero-service-badge"><span>🛏️</span> إقامة فاخرة</div>
+          <div class="hero-service-badge"><span>✂️</span> حلاقة وسبا</div>
+          <div class="hero-service-badge"><span>🎓</span> تدريب احترافي</div>
+        </div>
+
+        <div class="hero-buttons" style="margin-top:1.5rem;">
+          <button class="cta-button primary" data-target="packages">استكشف حزمنا 🎁</button>
+          <button class="cta-button secondary" data-target="contact">احجز الآن 📅</button>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="dog-placeholder">🐕‍🦺</div>
+        <p class="hero-caption">كلبك يستحق الأفضل!</p>
+      </div>
+    </div>
+
+    <div class="features-section">
+      <h2 class="section-subtitle">ماذا نقدم لكلبك؟</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <span class="feature-icon">💝</span>
+          <h3>رعاية بحب</h3>
+          <p>نعامل كل كلب كأنه فرد من العائلة</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🏆</span>
+          <h3>مرافق عالمية</h3>
+          <p>أحدث المرافق والخدمات</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">👨‍⚕️</span>
+          <h3>رعاية بيطرية 24/7</h3>
+          <p>طبيب بيطري متاح دائماً</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">📸</span>
+          <h3>تحديثات يومية</h3>
+          <p>صور ومقاطع فيديو لكلبك</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-section">
+      <div class="stat-card">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">كلب سعيد</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">رعاية مستمرة</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">رضا العملاء</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">10+</div>
+        <div class="stat-label">سنوات خبرة</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- صفحة المرافق -->
+  <section id="facilities" class="page">
+    <header class="page-header">
+      <h2 class="section-title">🏨 مرافقنا المميزة</h2>
+      <p class="section-subtitle">كل ما يحتاجه صديقك الوفي في مكان واحد</p>
+    </header>
+
+    <div class="facilities-gallery">
+      <div class="gallery-item">
+        <img src="facilities/لعب.jpg" alt="كلب يلعب">
+        <div class="gallery-caption">🎾 نشاط يومي ومرح لا ينتهي</div>
+      </div>
+      <div class="gallery-item">
+        <img src="facilities/غرف مريحة.jpg" alt="غرفة معقمة">
+        <div class="gallery-caption">🧼 غرف معقمة ونظيفة بمعايير فندقية</div>
+      </div>
+      <div class="gallery-item">
+        <img src="facilities/امان.png" alt="كاميرات مراقبة">
+        <div class="gallery-caption">📹 مراقبة 24/7 لضمان أمان كلبك دائماً</div>
+      </div>
+    </div>
+
+    <div class="facilities-grid">
+      <article class="facility-card featured">
+        <div class="facility-badge">⭐ الأكثر شعبية</div>
+        <div class="facility-image">
+          <img src="facilities/حلاقة.jfif" alt="صالة الحلاقة والمنتجع" loading="lazy">
+        </div>
+        <div class="facility-content">
+          <div class="facility-icon">✂️</div>
+          <h3 class="facility-title">صالة الحلاقة والمنتجع</h3>
+          <p class="facility-description">جلسات حلاقة احترافية، استحمام فاخر، وعلاجات سبا مخصصة لكلبك.</p>
+          <ul class="facility-features">
+            <li>✓ حلاقة احترافية</li>
+            <li>✓ استحمام بمنتجات طبيعية</li>
+            <li>✓ تدليك استرخائي</li>
+            <li>✓ تنظيف الأظافر والأذنين</li>
+          </ul>
+        </div>
+      </article>
+      <article class="facility-card premium">
+        <div class="facility-image">
+          <img src="facilities/غرف مريحة.jpg" alt="الغرف المجهزة" loading="lazy">
+        </div>
+        <div class="facility-content">
+          <div class="facility-icon">🛏️</div>
+          <h3 class="facility-title">غرف مجهزة بالكامل</h3>
+          <p class="facility-description">غرف فاخرة بتدفئة وتبريد أرضي، أسرّة مريحة، وشاشات تلفزيون.</p>
+          <ul class="facility-features">
+            <li>✓ تحكم بالحرارة</li>
+            <li>✓ أسرّة فاخرة</li>
+            <li>✓ تلفزيون مع برامج للكلاب</li>
+            <li>✓ نوافذ مطلة على الحدائق</li>
+          </ul>
+        </div>
+      </article>
+      <article class="facility-card">
+        <div class="facility-image">
+          <img src="facilities/نقل.jpg" alt="خدمة التوصيل" loading="lazy">
+        </div>
+        <div class="facility-content">
+          <div class="facility-icon">🚗</div>
+          <h3 class="facility-title">خدمة التوصيل</h3>
+          <p class="facility-description">توصيل آمن ومريح من وإلى الفندق في سيارات مكيفة.</p>
+          <ul class="facility-features">
+            <li>✓ توصيل من وإلى منزلك</li>
+            <li>✓ سيارات مكيفة ونظيفة</li>
+            <li>✓ سائقون محترفون</li>
+            <li>✓ أقفاص أمان مريحة</li>
+          </ul>
+        </div>
+      </article>
+      <article class="facility-card">
+        <div class="facility-image">
+          <img src="facilities/مراعي خارجية.jpg" alt="مراعي خارجية آمنة" loading="lazy">
+        </div>
+        <div class="facility-content">
+          <div class="facility-icon">🌳</div>
+          <h3 class="facility-title">مراعي خارجية آمنة</h3>
+          <p class="facility-description">مساحات خضراء واسعة محاطة بأسوار آمنة للعب والركض بحرية.</p>
+          <ul class="facility-features">
+            <li>✓ أسوار أمان عالية</li>
+            <li>✓ عشب طبيعي ونظيف</li>
+            <li>✓ ظل وأماكن للراحة</li>
+            <li>✓ مراقبة مستمرة</li>
+          </ul>
+        </div>
+      </article>
+      <article class="facility-card emergency">
+        <div class="facility-badge emergency-badge">🚨 طوارئ 24/7</div>
+        <div class="facility-image">
+          <img src="facilities/خدمات بيطريه.png" alt="خدمات بيطرية 24/7" loading="lazy">
+        </div>
+        <div class="facility-content">
+          <div class="facility-icon">👨‍⚕️</div>
+          <h3 class="facility-title">خدمات بيطرية 24/7</h3>
+          <p class="facility-description">طبيب بيطري مؤهل متاح على مدار الساعة للفحوصات الروتينية والطوارئ.</p>
+          <ul class="facility-features">
+            <li>✓ طبيب بيطري مقيم دائماً</li>
+            <li>✓ فحوصات صحية يومية</li>
+            <li>✓ عيادة مجهزة بالكامل</li>
+            <li>✓ استجابة فورية للطوارئ</li>
+          </ul>
+        </div>
+      </article>
+      <article class="facility-card">
+        <div class="facility-image">
+          <img src="facilities/امان.png" alt="نظام مراقبة متطور" loading="lazy">
+        </div>
+        <div class="facility-content">
+          <div class="facility-icon">📹</div>
+          <h3 class="facility-title">نظام مراقبة متطور</h3>
+          <p class="facility-description">كاميرات مراقبة على مدار الساعة لضمان سلامة وأمان كلبك.</p>
+          <ul class="facility-features">
+            <li>✓ كاميرات عالية الدقة</li>
+            <li>✓ مراقبة مباشرة 24/7</li>
+            <li>✓ تسجيل لحظات مميزة</li>
+            <li>✓ يمكنك المشاهدة عن بُعد</li>
+          </ul>
+        </div>
+      </article>
+      <article class="facility-card">
+        <div class="facility-image">
+          <img src="facilities/جولات خارجية.jpg" alt="جولات في الطبيعة" loading="lazy">
+        </div>
+        <div class="facility-content">
+          <div class="facility-icon">🌲</div>
+          <h3 class="facility-title">جولات في الطبيعة</h3>
+          <p class="facility-description">نزهات يومية في غابات آمنة ومسارات طبيعية مع مشرفين مدربين.</p>
+          <ul class="facility-features">
+            <li>✓ مسارات طبيعية آمنة</li>
+            <li>✓ مشرفون متخصصون</li>
+            <li>✓ مجموعات صغيرة</li>
+            <li>✓ جلسات استكشاف ممتعة</li>
+          </ul>
+        </div>
+      </article>
+      <article class="facility-card">
+        <div class="facility-image">
+          <img src="facilities/لعب.jpg" alt="حظيرة لعب داخلية" loading="lazy">
+        </div>
+        <div class="facility-content">
+          <div class="facility-icon">🎾</div>
+          <h3 class="facility-title">حظيرة لعب داخلية</h3>
+          <p class="facility-description">مساحة لعب داخلية كبيرة ومكيفة مع ألعاب متنوعة للأيام الممطرة.</p>
+          <ul class="facility-features">
+            <li>✓ ألعاب آمنة ومتنوعة</li>
+            <li>✓ مساحة واسعة للحركة</li>
+            <li>✓ أرضية مريحة وآمنة</li>
+            <li>✓ مكيفة طوال العام</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- صفحة الحزم -->
+  <section id="packages" class="page">
+    <header class="page-header">
+      <h2 class="section-title">📦 حزمنا المميزة</h2>
+      <p class="section-subtitle">اختر الحزمة المثالية لصديقك الوفي</p>
+    </header>
+
+    <!-- ✅ تعديل 2: جدول مقارنة بصري مع Checkmarks وTooltips -->
+    <div style="overflow-x:auto;">
+      <table class="packages-compare-table">
+        <thead>
+          <tr>
+            <th>الميزة</th>
+            <th>👑 المميزة<br><small>850 HKD/يوم</small></th>
+            <th>⭐ الكلاسيكية<br><small>580 HKD/يوم</small></th>
+            <th>☀️ اليوم الواحد<br><small>320 HKD/يوم</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="has-tooltip">جولات مشي يومية<span class="tooltip-box">نزهات في الهواء الطلق مع مشرف متخصص في مسارات آمنة داخل الحديقة</span></span></td>
+            <td><span class="check-yes">✔</span><br><small>4 جولات</small></td>
+            <td><span class="check-yes">✔</span><br><small>3 جولات</small></td>
+            <td><span class="check-yes">✔</span><br><small>جولتان</small></td>
+          </tr>
+          <tr>
+            <td><span class="has-tooltip">أنشطة يومية<span class="tooltip-box">ألعاب تفاعلية وتمارين تنشيط ذهني وجسدي مصممة لكل كلب حسب عمره وحجمه</span></span></td>
+            <td><span class="check-yes">✔</span><br><small>4 أنشطة</small></td>
+            <td><span class="check-yes">✔</span><br><small>3 أنشطة</small></td>
+            <td><span class="check-no">✘</span></td>
+          </tr>
+          <tr>
+            <td><span class="has-tooltip">مساحة عشب خاصة<span class="tooltip-box">منطقة عشب مخصصة لكلبك وحده بعيداً عن الكلاب الأخرى لوقت هادئ ومريح</span></span></td>
+            <td><span class="check-yes">✔</span></td>
+            <td><span class="check-no">✘</span></td>
+            <td><span class="check-no">✘</span></td>
+          </tr>
+          <tr>
+            <td><span class="has-tooltip">تحديثات صور<span class="tooltip-box">صور ومقاطع فيديو ترسل مباشرة لهاتفك لتطمئن على كلبك في أي وقت</span></span></td>
+            <td><span class="check-yes">✔</span><br><small>يومياً</small></td>
+            <td><span class="check-yes">✔</span><br><small>3× أسبوعياً</small></td>
+            <td><span class="check-yes">✔</span><br><small>صورة واحدة</small></td>
+          </tr>
+          <tr>
+            <td><span class="has-tooltip">فحص بيطري<span class="tooltip-box">فحص صحي شامل يشمل درجة الحرارة والوزن والجلد من قِبل طبيب بيطري مرخص</span></span></td>
+            <td><span class="check-yes">✔</span><br><small>يومي مجاني</small></td>
+            <td><span class="check-yes">✔</span><br><small>أسبوعي</small></td>
+            <td><span class="check-no">✘</span></td>
+          </tr>
+          <tr>
+            <td><span class="has-tooltip">مكافآت مخصصة<span class="tooltip-box">وجبات خفيفة وحلويات صحية بناءً على تفضيلات كلبك التي تحددها أنت مسبقاً</span></span></td>
+            <td><span class="check-yes">✔</span></td>
+            <td><span class="check-no">✘</span></td>
+            <td><span class="check-no">✘</span></td>
+          </tr>
+          <tr>
+            <td><span class="has-tooltip">جلسة حلاقة مجانية<span class="tooltip-box">جلسة استحمام وحلاقة كاملة تشمل تنظيف الأذنين وقص الأظافر وتمشيط الشعر</span></span></td>
+            <td><span class="check-yes">✔</span><br><small>خصم 20%</small></td>
+            <td><span class="check-yes">✔</span><br><small>جلسة مجانية</small></td>
+            <td><span class="check-no">✘</span></td>
+          </tr>
+          <tr>
+            <td>حظيرة لعب داخلية</td>
+            <td><span class="check-yes">✔</span></td>
+            <td><span class="check-yes">✔</span></td>
+            <td><span class="check-yes">✔</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="packages-grid" style="margin-top:2.5rem;">
+      <article class="package premium-package">
+        <div class="package-ribbon">⭐ الأكثر شمولاً</div>
+        <div class="package-header">
+          <span class="package-icon">👑</span>
+          <h3 class="package-name">الحزمة المميزة</h3>
+          <p class="package-tagline">Premium Package</p>
+        </div>
+        <div class="package-price">
+          <span class="price-label">السعر يبدأ من:</span>
+          <span class="price-value">850</span>
+          <span class="price-currency">HKD/يوم</span>
+        </div>
+        <button class="package-btn btn-primary" data-target="contact">احجز الآن 🎉</button>
+      </article>
+      <article class="package classic-package">
+        <div class="package-header">
+          <span class="package-icon">⭐</span>
+          <h3 class="package-name">الحزمة الكلاسيكية</h3>
+          <p class="package-tagline">Classic Package</p>
+        </div>
+        <div class="package-price">
+          <span class="price-label">السعر يبدأ من:</span>
+          <span class="price-value">580</span>
+          <span class="price-currency">HKD/يوم</span>
+        </div>
+        <button class="package-btn btn-secondary" data-target="contact">احجز الآن 📅</button>
+      </article>
+      <article class="package day-package">
+        <div class="package-header">
+          <span class="package-icon">☀️</span>
+          <h3 class="package-name">حزمة اليوم الواحد</h3>
+          <p class="package-tagline">Day Package</p>
+        </div>
+        <div class="package-price">
+          <span class="price-label">السعر يبدأ من:</span>
+          <span class="price-value">320</span>
+          <span class="price-currency">HKD/يوم</span>
+        </div>
+        <button class="package-btn btn-outline" data-target="contact">احجز الآن 🐾</button>
+      </article>
+      <article class="package custom-package">
+        <div class="package-header">
+          <span class="package-icon">🎨</span>
+          <h3 class="package-name">حزمة مخصصة</h3>
+          <p class="package-tagline">Custom Package</p>
+        </div>
+        <div class="package-price custom-price">
+          <span class="price-label">السعر:</span>
+          <span class="price-value">حسب الطلب</span>
+        </div>
+        <button class="package-btn btn-custom" data-target="contact">اتصل بنا للتفاصيل 📞</button>
+      </article>
+    </div>
+
+    <div class="packages-note">
+      <div class="note-icon">ℹ️</div>
+      <div class="note-content">
+        <h4>معلومة مهمة</h4>
+        <p>جميع الحزم تشمل: غرف مجهزة بالكامل، رعاية بيطرية طارئة، وجبات متوازنة، ومراقبة 24/7.</p>
+        <p><strong>خصومات خاصة:</strong> 15% للحجوزات أكثر من أسبوعين، و25% للحجوزات الشهرية!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- صفحة عن الفندق -->
+  <section id="about" class="page">
+    <header class="page-header">
+      <h2 class="section-title">ℹ️ عن الوفينع هومز</h2>
+      <p class="section-subtitle">قصتنا ورحلتنا في رعاية الكلاب</p>
+    </header>
+
+    <!-- ✅ تعديل 4: شريط الإنجازات -->
+    <div class="trust-bar">
+      <div class="trust-item">
+        <div class="trust-number">+10</div>
+        <div class="trust-label">سنوات خبرة موثوقة</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-number">+500</div>
+        <div class="trust-label">كلب تمت رعايته بنجاح</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-number">25+</div>
+        <div class="trust-label">متخصص في فريقنا</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-number">100%</div>
+        <div class="trust-label">رضا العملاء</div>
+      </div>
+    </div>
+
+    <div class="about-content">
+      <div class="about-intro">
+        <div class="about-image-placeholder">
+          <div class="about-icon">🏨</div>
+        </div>
+        <div class="about-text">
+          <h3>منزل بعيد عن المنزل 🏠</h3>
+          <!-- ✅ تعديل 4: القصة التاريخية -->
+          <p>مرحباً بك في <strong>الوفينع هومز</strong> - فندق الكلاب الرائد في هونج كونج! 🇭🇰</p>
+          <p><strong>تأسسنا عام 2014</strong>، ومنذ ذلك الحين أشرفنا على رعاية أكثر من <strong>500 كلب</strong> من مختلف السلالات. بدأنا بـ 5 غرف وفريق من 3 أشخاص، واليوم نفخر بـ 25 متخصصاً ومرافق موسّعة.</p>
+          <p>نحن ندرك أن كلبك ليس مجرد حيوان أليف - إنه فرد من العائلة! لهذا نقدم رعاية شاملة بأعلى المعايير.</p>
+        </div>
+      </div>
+
+      <div class="about-values">
+        <h3>قيمنا الأساسية 💎</h3>
+        <div class="values-grid">
+          <div class="value-card"><div class="value-icon">❤️</div><h4>الحب والرعاية</h4><p>نعامل كل كلب بحب كأنه ملكنا</p></div>
+          <div class="value-card"><div class="value-icon">🔒</div><h4>الأمان أولاً</h4><p>سلامة كلبك على رأس أولوياتنا</p></div>
+          <div class="value-card"><div class="value-icon">⭐</div><h4>التميز</h4><p>نسعى دائماً لتقديم أفضل الخدمات</p></div>
+          <div class="value-card"><div class="value-icon">🤝</div><h4>الشفافية</h4><p>تواصل مستمر وتحديثات يومية</p></div>
+        </div>
+      </div>
+
+      <div class="about-team">
+        <h3>فريقنا المحترف 👥</h3>
+        <p class="team-intro">نفخر بفريق عمل متخصص وشغوف يعمل على مدار الساعة</p>
+        <div class="team-stats">
+          <div class="team-stat"><div class="stat-num">25+</div><div class="stat-text">عضو فريق</div></div>
+          <div class="team-stat"><div class="stat-num">150+</div><div class="stat-text">سنة خبرة مجمعة</div></div>
+          <div class="team-stat"><div class="stat-num">100%</div><div class="stat-text">تدريب معتمد</div></div>
+          <div class="team-stat"><div class="stat-num">24/7</div><div class="stat-text">تواجد دائم</div></div>
+        </div>
+      </div>
+
+      <div class="about-mission">
+        <h3>رسالتنا 🎯</h3>
+        <p>نسعى لأن نكون الخيار الأول لأصحاب الكلاب في هونج كونج من خلال توفير بيئة آمنة ومريحة ومليئة بالمرح.</p>
+        <div class="mission-highlight">
+          <p><strong>"كلبك في منزله الثاني"</strong> - التزام نعيشه كل يوم! 🐕💕</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- صفحة التواصل -->
+  <section id="contact" class="page">
+    <header class="page-header">
+      <h2 class="section-title">📞 اتصل بنا</h2>
+      <p class="section-subtitle">نحن هنا للإجابة على جميع استفساراتك</p>
+    </header>
+
+    <div class="contact-container">
+      <div class="contact-info-section">
+        <h3>معلومات التواصل 📋</h3>
+        <div class="contact-info-grid">
+          <div class="contact-info-item">
+            <div class="contact-icon">📍</div>
+            <div class="contact-details"><h4>العنوان</h4><p>هونج كونج، تسيم شا تسوي</p><p>123 شارع الحيوانات الأليفة</p></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon">📞</div>
+            <div class="contact-details"><h4>الهاتف</h4><p dir="ltr">+852 1234 5678</p><p class="available">متاح 24/7</p></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-details"><h4>البريد الإلكتروني</h4><p>info@woofhomes.hk</p></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon">⏰</div>
+            <div class="contact-details"><h4>ساعات العمل</h4><p>الحجوزات: 9 صباحاً - 8 مساءً</p><p>الطوارئ: 24/7</p></div>
+          </div>
+        </div>
+        <div class="contact-emergency">
+          <h4>🚨 للحالات الطارئة</h4>
+          <p class="emergency-number" dir="ltr">+852 9999 0000</p>
+          <p class="emergency-note">خط ساخن للطوارئ - متاح على مدار الساعة</p>
+        </div>
+      </div>
+
+      <div class="contact-form-section">
+        <h3>أرسل لنا رسالة 📧</h3>
+        <!-- ✅ تعديل 5: نموذج مبسط بـ 3 حقول فقط -->
+        <p>نرد على جميع الطلبات خلال <strong>أقل من ساعتين ⚡</strong></p>
+        <form id="contact-form" class="contact-form contact-form-simple">
+          <div class="form-group">
+            <label for="name">الاسم الكامل <span class="required">*</span></label>
+            <input type="text" id="name" placeholder="اسمك" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">رقم الهاتف <span class="required">*</span></label>
+            <input type="tel" id="phone" placeholder="+852 XXXX XXXX" required>
+          </div>
+          <div class="form-group">
+            <label for="inquiry-type">نوع الخدمة <span class="required">*</span></label>
+            <select id="inquiry-type" required>
+              <option value="">اختر نوع الخدمة</option>
+              <option value="booking">حجز إقامة 🛏️</option>
+              <option value="grooming">حلاقة وسبا ✂️</option>
+              <option value="training">تدريب 🎓</option>
+              <option value="visit">جولة في الفندق 🏨</option>
+              <option value="other">استفسار آخر ℹ️</option>
+            </select>
+          </div>
+          <!-- حقول مخفية للتوافق مع JS -->
+          <input type="hidden" id="email" value="">
+          <input type="hidden" id="dog-name" value="">
+          <input type="hidden" id="preferred-date" value="">
+          <input type="hidden" id="message" value="">
+          <input type="hidden" id="newsletter" value="false">
+          <button type="submit" class="submit-btn btn-primary">إرسال الطلب ⚡</button>
+        </form>
+        <div class="form-success" id="form-success" style="display:none;">
+          <div class="success-icon">✅</div>
+          <h4>تم استلام طلبك!</h4>
+          <!-- ✅ تعديل 5: رسالة تأكيد فورية واضحة -->
+          <p>فريقنا سيرد عليك خلال <strong>أقل من ساعتين</strong> ⚡</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-cta">
+      <div class="cta-content">
+        <h3>هل تريد زيارة فندقنا؟ 🏨</h3>
+        <p>مرحباً بك لجولة مجانية في مرافقنا!</p>
+        <button class="cta-visit-btn">احجز جولة 🐾</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- صفحة الإعدادات -->
+  <section id="settings" class="page">
+    <header class="page-header">
+      <h2 class="section-title">⚙️ إعدادات الموقع</h2>
+      <p class="section-subtitle">خصص تجربتك</p>
+    </header>
+
+    <div class="settings-grid">
+
+      <!-- ✅ تعديل 6: تحكم الخط أول وأكبر -->
+      <div class="settings-card" style="grid-column: 1 / -1;">
+        <div class="settings-icon" style="font-size:2rem;">🔤</div>
+        <label style="font-size:1.1rem; font-weight:700;">حجم الخط</label>
+        <div class="font-control-row">
+          <button class="font-btn" id="font-small" onclick="setFont('small')">أ صغير</button>
+          <button class="font-btn active" id="font-medium" onclick="setFont('medium')">أ متوسط</button>
+          <button class="font-btn" id="font-large" onclick="setFont('large')" style="font-size:1.2rem;">أ كبير</button>
+        </div>
+        <!-- select مخفي للتوافق مع JS -->
+        <select id="font-size-select" class="settings-select" style="display:none;">
+          <option value="small">صغير</option>
+          <option value="medium" selected>متوسط</option>
+          <option value="large">كبير</option>
+        </select>
+      </div>
+
+      <div class="settings-card">
+        <div class="settings-icon">🌐</div>
+        <label for="language-select">اللغة / Language</label>
+        <select id="language-select" class="settings-select">
+          <option value="ar" selected>العربية 🇸🇦</option>
+          <option value="en">English 🇬🇧</option>
+          <option value="zh">中文 🇨🇳</option>
+        </select>
+      </div>
+
+      <div class="settings-card">
+        <div class="settings-icon">🌙</div>
+        <label for="dark-mode-label">الوضع الداكن</label>
+        <label class="toggle-switch" for="dark-mode-toggle">
+          <input type="checkbox" id="dark-mode-toggle" class="toggle-input">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="settings-card">
+        <div class="settings-icon">♿</div>
+        <label for="accessibility-label">وضع الوصول السهل</label>
+        <label class="toggle-switch" for="accessibility-toggle">
+          <input type="checkbox" id="accessibility-toggle" class="toggle-input">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <!-- ✅ تعديل 6: زر الوضع البسيط -->
+      <div class="settings-card">
+        <div class="settings-icon">📄</div>
+        <label for="simple-view-label">الوضع البسيط</label>
+        <small style="display:block; color:#666; margin-bottom:0.4rem;">يخفي الصور ويبقي النصوص فقط</small>
+        <label class="toggle-switch" for="simple-view-toggle">
+          <input type="checkbox" id="simple-view-toggle" class="toggle-input">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+    </div>
+
+    <div class="accessibility-info">
+      <h3>♿ ميزات إمكانية الوصول</h3>
+      <ul>
+        <li>✓ تصميم متجاوب على جميع الأجهزة</li>
+        <li>✓ ألوان عالية التباين</li>
+        <li>✓ أحجام خطوط قابلة للتعديل</li>
+        <li>✓ نصوص بديلة للصور</li>
+        <li>✓ تنقل سهل بلوحة المفاتيح</li>
+        <li>✓ وضع داكن لتقليل إجهاد العين</li>
+        <li>✓ وضع بسيط للقراءة السريعة</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>الوفينع هومز 🐾</h3>
+      <p>فندق الكلاب الرائد في هونج كونج</p>
+      <p>منزل بعيد عن المنزل لأصدقائك المخلصين</p>
+    </div>
+    <div class="footer-section">
+      <h4>روابط سريعة</h4>
+      <ul>
+        <li><a href="javascript:void(0)" data-target="home">الرئيسية</a></li>
+        <li><a href="javascript:void(0)" data-target="facilities">المرافق</a></li>
+        <li><a href="javascript:void(0)" data-target="packages">الحزم</a></li>
+        <li><a href="javascript:void(0)" data-target="contact">اتصل بنا</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>تواصل معنا</h4>
+      <p>📍 هونج كونج، تسيم شا تسوي</p>
+      <p dir="ltr">📞 +852 1234 5678</p>
+      <p>✉️ info@woofhomes.hk</p>
+    </div>
+    <div class="footer-section">
+      <h4>ساعات العمل</h4>
+      <p>الحجوزات: 9 صباحاً - 8 مساءً</p>
+      <p>الطوارئ: 24/7</p>
+      <p>🚨 <span dir="ltr">+852 9999 0000</span></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 الوفينع هومز - Woof Homes. جميع الحقوق محفوظة.</p>
+    <p>صُنع بـ ❤️ لأصدقائنا الأوفياء 🐕</p>
+  </div>
+</footer>
+
+<script src="woof-script.js"></script>
+<script>
+// ✅ تعديل 6: دالة أزرار الخط
+function setFont(size) {
+  document.body.classList.remove('small-font', 'medium-font', 'large-font');
+  document.body.classList.add(size + '-font');
+  localStorage.setItem('fontSize', size);
+  document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+  const btn = document.getElementById('font-' + size);
+  if (btn) btn.classList.add('active');
+  const sel = document.getElementById('font-size-select');
+  if (sel) sel.value = size;
+}
+
+document.getElementById('simple-view-toggle').addEventListener('change', function() {
+  document.body.classList.toggle('simple-view', this.checked);
+  localStorage.setItem('simpleView', this.checked);
+});
+
+if (localStorage.getItem('simpleView') === 'true') {
+  document.body.classList.add('simple-view');
+  document.getElementById('simple-view-toggle').checked = true;
+}
+
+const savedFont = localStorage.getItem('fontSize') || 'medium';
+document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+const activeBtn = document.getElementById('font-' + savedFont);
+if (activeBtn) activeBtn.classList.add('active');
+</script>
+</body>
+</html>
